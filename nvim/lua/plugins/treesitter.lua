@@ -1,14 +1,20 @@
 local filetypes = {
-  'elixir', 'heex', 'eex',
-  'javascript', 'typescript', 'tsx',
-  'python',
+	"elixir",
+	"heex",
+	"eex",
+	"javascript",
+	"typescript",
+	"tsx",
+	"python",
 }
 
-require('nvim-treesitter').setup {
-  ensure_installed = filetypes,
-}
+require("nvim-treesitter").install(filetypes)
 
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = filetypes,
-  callback = function() vim.treesitter.start() end,
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = vim.list_extend({
+		"typescriptreact",
+	}, filetypes),
+	callback = function()
+		vim.treesitter.start()
+	end,
 })
